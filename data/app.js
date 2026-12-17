@@ -77,7 +77,6 @@ $("auth").onsubmit=e=>{
     }
     bytes=snapshot;session=opened.session;items=opened.items;idle=Date.now()
     $("auth").reset()
-    try{localStorage.setItem("fub-notlari-data-link","1")}catch{}
     show("gate",false);show("tools",true);show("vault",true)
     render()
   }).finally(()=>{$("pass").value="";$("repeat").value=""})

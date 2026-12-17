@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<title>Data · FUB Notları</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="top">
+<a href="../" class="brand"><svg viewBox="0 0 40 36" width="34" height="32" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 18Q10 1 19 18T37 18M1 18Q10 35 19 18T37 18M1 18H37"/></svg> FUB Notları</a>
+<span class="tag">Data</span>
+<div class="tools" id="tools" hidden><button id="backup">Şifreli yedek indir</button><button id="lock">Kilitle</button></div>
+</div></header>
+<main>
+<noscript>Bu bölüm için JavaScript gerekli.</noscript>
+<section id="gate" hidden>
+<div class="intro">
+<p class="label">DATA &nbsp; / &nbsp; ÖZEL ARŞİV</p>
+<h1>Übung arşivim</h1>
+<p>Sorularını föy ve konuya göre düzenle. Çözümünü kapatıp tekrar dene, zorlandığın soruları işaretle.</p>
+<svg viewBox="0 0 350 111" class="wave" role="img" aria-label="Üst üste binen dalgalar arasında bir kilit">
+<g fill="none" stroke="currentColor" stroke-width="1.7">
+<path d="M1 55 Q25 4 50 55 T99 55 T148 55 M202 55 Q226 106 251 55 T300 55 T349 55"/>
+<path opacity=".45" d="M1 55 Q25 106 50 55 T99 55 T148 55 M202 55 Q226 4 251 55 T300 55 T349 55"/>
+<path opacity=".45" d="M1 55 H149 M201 55 H349"/>
+<circle cx="175" cy="55" r="36" stroke-opacity=".23"/>
+<rect x="162" y="51" width="26" height="20" rx="4" stroke-width="2.5"/>
+<path d="M167 51 V45 a8 8 0 0 1 16 0 V51 M175 59 V63" stroke-width="2.5"/>
+</g></svg>
+<p class="small">Bu adresi bilen biri kendi tarayıcısında boş bir arşiv açabilir. Soruların ve görsellerin bu tarayıcıda şifrelenir. GitHub’a gönderilmez ve otomatik eşitlenmez.</p>
+</div>
+<form id="auth" class="panel" autocomplete="off">
+<h2 id="gateHeading">Arşiv oluştur</h2>
+<p id="guide" class="small"></p>
+<label id="pickWrap" hidden>Şifreli yedek<input type="file" id="pick" accept=".fub"></label>
+<label>Arşiv parolası<input id="pass" type="password" maxlength="256" required autocomplete="new-password"></label>
+<label id="repeatWrap">Parolayı tekrar yaz<input id="repeat" type="password" maxlength="256" autocomplete="new-password"></label>
+<button id="go" class="primary" type="submit">Arşiv oluştur</button>
+<button type="button" class="plain" id="mode">Yedekten geri yükle</button>
+<p class="small" id="gateNotice" role="status"></p>
+</form>
+</section>
+<p id="fatal" role="alert"></p>
+<section id="vault" hidden>
+<div class="heading"><div><p class="label">DATA &nbsp; / &nbsp; BU TARAYICI</p><h1>Übung arşivim</h1></div>
+<button class="primary" id="add">+ Soru ekle</button></div>
+<p class="small">5 dakika işlem yapmazsan arşiv kilitlenir ve kaydedilmemiş değişiklikler silinir. Tarayıcı verilerini temizlemeden önce şifreli yedeğini indir.</p>
+<div class="filters">
+<label>Ara<input type="search" id="search" autocomplete="off" placeholder="Soru, konu, not…"></label>
+<label>Föy<select id="sheetFilter"></select></label>
+<label>Durum<select id="statusFilter"><option value="">Tümü</option><option>Yeni</option><option>Tekrar et</option><option>Çözdüm</option></select></label>
+</div>
+<div class="heading small"><span id="counts" aria-live="polite"></span><button id="merge" class="plain">Yedek içe aktar</button></div>
+<p role="status" id="notice"></p>
+<div id="items"></div>
+</section>
+</main>
+<dialog id="edit" aria-labelledby="editTitle">
+<form id="entry" autocomplete="off">
+<div class="heading"><h2 id="editTitle">Yeni soru</h2><button type="button" id="cancel" class="plain">Vazgeç</button></div>
+<div class="pair"><label>Föy numarası<input id="sheet" type="number" min="1" max="999" required value="1"></label>
+<label>Soru etiketi<input id="code" maxlength="50" placeholder="A2 c₁"></label></div>
+<label>Konu<input id="topic" list="topics" maxlength="110" required placeholder="Örn. Photoeffekt"></label>
+<datalist id="topics"><option>Unschärferelation</option><option>Welle-Teilchen-Dualismus</option><option>Photoeffekt</option><option>Doppelspalt</option><option>Schrödingergleichung</option><option>Bornsche Regel</option></datalist>
+<label>Soru metni<textarea id="question" rows="3" maxlength="12000" placeholder="Soruyu yaz veya aşağıya görsel ekle."></textarea></label>
+<label>Soru görseli · en fazla 4 MB<input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label>
+<div id="preview" hidden><img id="image" alt="Soru görseli"><button class="plain" type="button" id="removePhoto">Görseli kaldır</button></div>
+<label>Çözüm<textarea id="answer" rows="3" maxlength="16000" placeholder="Çözüm adımlarını kaydet. Listede kapalı başlar."></textarea></label>
+<label>Bu sorudan ne öğrendim?<textarea id="lesson" rows="2" maxlength="4000" placeholder="Örn. eV ile V arasındaki farkı hatırla."></textarea></label>
+<label>Durum<select id="state"><option>Yeni</option><option>Tekrar et</option><option>Çözdüm</option></select></label>
+<p id="formError" role="alert"></p>
+<button class="primary" id="save" type="submit">Şifrele ve kaydet</button>
+</form>
+</dialog>
+<dialog id="importBox" aria-labelledby="importTitle">
+<form id="importForm" autocomplete="off"><h2 id="importTitle">Yedekten soru ekle</h2>
+<p class="small">Mevcut soruların korunur. Birebir aynı kayıtlar atlanır, değişmiş sürümler ayrı soru olarak eklenir.</p>
+<label>Şifreli yedek<input type="file" id="other" accept=".fub" required></label>
+<label>Yedeğin parolası<input type="password" id="otherPass" autocomplete="off" required maxlength="256"></label>
+<p id="importError" role="alert"></p>
+<div class="tools"><button type="button" id="cancelImport">Vazgeç</button><button class="primary" id="confirmImport" type="submit">İçe aktar</button></div>
+</form></dialog>
+</body></html>

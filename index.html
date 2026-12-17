@@ -25,7 +25,7 @@ button,input,select{font:inherit;color:inherit;accent-color:var(--green);max-wid
 <a href="#cift-yarik"><span>05</span>Çift yarık</a>
 <a href="#schrodinger"><span>06</span>Schrödinger ve Born</a>
 <a href="#kati-hal"><span>07</span>Katı hal ve diyot</a>
-<a href="#test"><span>08</span>Kendini dene</a><div class="progress"><div id="progress"></div></div><div class="tiny" id="counter"></div></nav><main><section id="basla"><span class="cap">FÖY 01 &nbsp; / &nbsp; KUANTUM MEKANİĞİ</span><h1>Klasik fizikten<br>kuantum mekaniğine</h1><p id="not-0" class="intro"><strong>Bir elektron ekranda tek bir iz bırakıyor. Peki binlerce elektron nasıl bir girişim deseni oluşturuyor?</strong> Bu soruya iki kez dön. Önce yarıklardan gelen dalgaların nasıl toplandığına bak. Sonra aynı hesabı bir elektronun nerede ölçüleceğini tahmin etmek için kullan.</p>
+<a href="#test"><span>08</span>Kendini dene</a><div class="progress"><div id="progress"></div></div><div class="tiny" id="counter"></div><a id="localData" href="./data/" hidden><span>◆</span>Data · Übung arşivim</a></nav><main><section id="basla"><span class="cap">FÖY 01 &nbsp; / &nbsp; KUANTUM MEKANİĞİ</span><h1>Klasik fizikten<br>kuantum mekaniğine</h1><p id="not-0" class="intro"><strong>Bir elektron ekranda tek bir iz bırakıyor. Peki binlerce elektron nasıl bir girişim deseni oluşturuyor?</strong> Bu soruya iki kez dön. Önce yarıklardan gelen dalgaların nasıl toplandığına bak. Sonra aynı hesabı bir elektronun nerede ölçüleceğini tahmin etmek için kullan.</p>
 <p id="not-1" class="tiny">FUB · Festkörperelektronik und Bauelemente · Grundlagen der Quantenmechanik</p>
 <h3 id="not-2">Konular birbirine nasıl bağlanıyor?</h3>
 <p id="not-3" class="">Bir kavram seç. Önce hangi soruyu çözdüğünü, ardından hangi soruyu açık bıraktığını incele. A1, A2 ve A3 işaretleri föydeki alıştırmalara karşılık geliyor.</p>
@@ -526,7 +526,9 @@ const el=id=>document.getElementById(id),nav=el('nav'),menu=el('menu'),search=el
 for(let [name,url] of sheets)pick.add(new Option(name,url));pick.onchange=()=>location.href=pick.value;
 function toggle(open){nav.classList.toggle("open",open);menu.setAttribute('aria-expanded',open)}
 menu.onclick=()=>{toggle(!nav.classList.contains("open"));results.hidden=true};nav.onclick=()=>toggle(false);
-const links=[...nav.querySelectorAll('a')],secs=[...document.querySelectorAll('main section')];
+function showDataLink(){try{el("localData").hidden=localStorage.getItem("fub-notlari-data-link")!=="1"}catch{}}
+showDataLink();window.addEventListener("pageshow",showDataLink);window.addEventListener("storage",showDataLink);
+const links=[...nav.querySelectorAll('a:not(#localData)')],secs=[...document.querySelectorAll('main section')];
 function highlight(){let pos=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=146)pos=i});links.forEach((l,i)=>l.classList.toggle('active',i===pos))}
 window.addEventListener("scroll",highlight,{passive:true});highlight();
 const marks=[...document.querySelectorAll('button[data-done]')];let saved=new Set;

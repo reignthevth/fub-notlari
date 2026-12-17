@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FUB Notları · Föy 1 — Kuantum mekaniği</title>
+<meta name="description" content="Türkçe ve Almanca kavramlarla kuantum mekaniği. A1–A3 çözümleri, etkileşimli deneyler ve 15 soruluk test.">
+<style>
+:root{--ink:#132f35;--muted-foreground:#49636b;--green:#00695e;--viz-series-1:#007b71;--orange:#be570f;--border:#c4d6d3;--paper:#fbfcfa;--tint:#e7f4ee;--bg:white;--font-size-base:16px;--foreground:var(--ink)}
+*{box-sizing:border-box}html{scroll-padding-top:95px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}header{position:sticky;top:0;background:var(--paper);z-index:5;border-bottom:1px solid var(--border)}header>div,.layout{max-width:1180px;margin:auto;padding:0 4%}header>div{display:flex;align-items:center;gap:12px;min-height:66px}.brand{display:flex;align-items:center;gap:9px;font-weight:780;font-size:19px;letter-spacing:-.7px}.brand svg{color:var(--green)}#switch{margin-right:auto;max-width:30%}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6%;padding-block:36px 100px}nav{position:sticky;top:96px;align-self:start;max-height:calc(100vh - 106px);overflow:auto;padding-right:4px}nav a{display:flex;gap:9px;align-items:center;border-radius:8px;padding:8px;font-size:14px;line-height:1.35;margin-bottom:4px}nav a span,.cap{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.2px;color:var(--green)}nav a.active{background:var(--tint);font-weight:650}nav a.done:after{content:"✓";margin-left:auto;color:var(--green)}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em;text-wrap:balance;line-height:1.08}h1{font-size:clamp(38px,5.3vw,67px);margin:14px 0 21px}h2{font-size:clamp(29px,4vw,44px);margin:13px 0 24px}h3{font-size:21px;letter-spacing:-.5px;line-height:1.3;margin:32px 0 13px}p{margin:15px 0}main{min-width:0}section{border-bottom:1px solid var(--border);padding-bottom:38px;margin-bottom:42px}
+button,input,select{font:inherit;color:inherit;accent-color:var(--green);max-width:100%}button,select,input[type=search]{border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:8px 11px;font-size:14px;cursor:pointer;line-height:1.4}input[type=search]{cursor:text;width:clamp(130px,21vw,230px)}button:hover:not(:disabled),button[aria-pressed=true],button[data-f=next]{color:var(--bg);background:var(--green);border-color:transparent}button:disabled{cursor:default}input[type=range]{width:100%;margin:0;min-height:28px;cursor:pointer}
+.formula{background:var(--tint);padding:18px 22px;border-radius:4px;font:20px/1.6 Georgia,serif;text-align:center;overflow-wrap:anywhere;white-space:pre-wrap}
+.flow{border:1px solid var(--border);background:var(--bg);padding:clamp(12px,3vw,24px);border-radius:17px;margin:21px 0;box-shadow:0 5px 16px #11333305;font-size:14px}.flow [data-f=note]{color:var(--green);min-height:1.4em}.flow [data-f=choices] button{text-align:left}.flow [data-f=question]{font-size:18px}.flow .scene{font-size:13px}.progress{height:5px;border-radius:5px;overflow:hidden;background:var(--border);margin:12px 0}.progress-bar,#progress{height:100%;background:var(--green)}.end{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:27px;color:var(--green);font-weight:600}.tiny{font-size:13px;color:var(--muted-foreground)}.cap{display:block;margin-bottom:11px}
+#results{position:absolute;top:100%;left:0;right:0;background:var(--bg);box-shadow:0 15px 22px #14323215;max-height:65vh;overflow:auto;display:block;padding:12px 4%}#results a{display:block;padding:9px 0;border-bottom:1px solid var(--border)}[hidden]{display:none!important}.intro{font-size:18px}
+@media(min-width:861px){#menu{display:none}}@media(max-width:860px){.layout{display:block;padding-top:24px}nav{display:none}nav.open{display:block;position:fixed;top:66px;left:0;right:0;background:var(--paper);padding:20px 5%;z-index:4;box-shadow:0 20px 20px #132f3520}nav a{padding:10px}header>div{gap:7px}.brand{font-size:0;gap:0}button,select,input[type=search]{min-height:44px;font-size:15px}.formula{font-size:18px;padding:14px}.end{font-size:14px}input[type=search]{width:26vw;min-width:0}header>div{padding-inline:3%}#switch{min-width:0;flex-shrink:1}.flow button{white-space:normal;overflow-wrap:anywhere}main h3{font-size:19px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#e3efec;--muted-foreground:#b5cbc7;--green:#74e0bd;--viz-series-1:#56cbb6;--orange:#ffa771;--border:#345057;--paper:#0e2026;--tint:#183c3b;--bg:#122930}}
+@media print{header,nav,.end,.params,button,input{display:none!important}.layout{display:block}.flow,.formula{break-inside:avoid}body{font-size:12pt}}
+</style></head>
+<body><header><div><a class="brand" href="#basla" aria-label="FUB Notları, başa dön"><svg viewBox="0 0 40 36" width="38" height="36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 18Q10 1 19 18T37 18M1 18Q10 35 19 18T37 18M1 18H37"/></svg>FUB Notları</a>
+<select id="switch" aria-label="Föy dizini"></select><button id="menu" aria-expanded="false">Dizin</button><input id="find" type="search" placeholder="Konu ara" aria-label="Föyde bir terim ara"></div><div id="results" hidden></div></header>
+<div class="layout"><nav id="nav" aria-label="Konu dizini"><span class="cap">FÖY 01 / İÇİNDEKİLER</span><a href="#basla"><span>00</span>Kavram haritası</a>
+<a href="#durum"><span>01</span>Klasik durum</a>
+<a href="#belirsizlik"><span>02</span>Belirsizlik</a>
+<a href="#de-broglie"><span>03</span>De Broglie</a>
+<a href="#fotoelektrik"><span>04</span>Fotoelektrik olay</a>
+<a href="#cift-yarik"><span>05</span>Çift yarık</a>
+<a href="#schrodinger"><span>06</span>Schrödinger ve Born</a>
+<a href="#kati-hal"><span>07</span>Katı hal ve diyot</a>
+<a href="#test"><span>08</span>Kendini dene</a><div class="progress"><div id="progress"></div></div><div class="tiny" id="counter"></div></nav><main><section id="basla"><span class="cap">FÖY 01 &nbsp; / &nbsp; KUANTUM MEKANİĞİ</span><h1>Klasik fizikten<br>kuantum mekaniğine</h1><p id="not-0" class="intro"><strong>Bir elektron ekranda tek bir iz bırakıyor. Peki binlerce elektron nasıl bir girişim deseni oluşturuyor?</strong> Bu soruya iki kez dön. Önce yarıklardan gelen dalgaların nasıl toplandığına bak. Sonra aynı hesabı bir elektronun nerede ölçüleceğini tahmin etmek için kullan.</p>
+<p id="not-1" class="tiny">FUB · Festkörperelektronik und Bauelemente · Grundlagen der Quantenmechanik</p>
+<h3 id="not-2">Konular birbirine nasıl bağlanıyor?</h3>
+<p id="not-3" class="">Bir kavram seç. Önce hangi soruyu çözdüğünü, ardından hangi soruyu açık bıraktığını incele. A1, A2 ve A3 işaretleri föydeki alıştırmalara karşılık geliyor.</p>
+<div id="fub3" lang="tr" class="flow">
+<style>
+#fub3{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub3 .stack,#fub3.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub3 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub3 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub3 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub3 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub3 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub3 .s{color:var(--muted-foreground,GrayText)}
+#fub3 svg.scene{display:block;width:100%;overflow:hidden}
+#fub3 .scene text{fill:currentColor;font:inherit}
+#fub3 b{font-weight:500}
+</style><svg class="scene text-small" data-f="pic" role="img" aria-label="Seçilen kavram için fiziksel şema ve bir sonraki konuya geçiş" xmlns="http://www.w3.org/2000/svg"></svg><div class="viz-row row"><button type="button" class="btn" data-f="n0">01 Durum</button><button type="button" class="btn" data-f="n1">02 A1 · Belirsizlik</button><button type="button" class="btn" data-f="n2">03 Dalga boyu</button><button type="button" class="btn" data-f="n3">04 A2 · Foton</button><button type="button" class="btn" data-f="n4">05 A3 · Girişim</button><button type="button" class="btn" data-f="n5">06 ψ ve ölçüm</button><button type="button" class="btn" data-f="n6">07 Bantlar</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub3'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.getBoundingClientRect().width)-2*(typeof getComputedStyle==='function'?parseFloat(getComputedStyle(root).paddingLeft)||0:0)-2||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let j=4;
+const data=[["01 Durum","Zustand","x ve p","Bir topun sonraki konumunu başlangıç durumu ve hareket yasasıyla hesaplarım.","Aynı hazırlıktaki elektronların ölçüm sonuçları ne kadar yayılır?"],["02 A1 · Belirsizlik","Unschärfe","Δx ve Δp","Konum dağılımını daraltınca momentum belirsizliğinin alt sınırı büyür.","Momentum ile dalga boyu nasıl ilişkilidir?"],["03 Dalga boyu","De Broglie","p ve λ","Momentum artınca dalga boyu kısalır.","Peki bir ışık dalgasının dalga boyu fotonun enerjisini nasıl belirler?"],["04 A2 · Foton","Photoeffekt","hf ve Wₐ","Tek bir fotonun enerjisi yeterliyse elektron yüzeyden çıkabilir.","Fotonlar tek tek kaydediliyorsa karanlık saçaklar neden oluşuyor?"],["05 A3 · Girişim","Doppelspalt","Δℓ ve Δφ","İki yolun faz farkı, ışığın nerede güçlendiğini belirler.","Tek bir elektronun iki yoluna karşılık gelen genlikler nasıl toplanır?"],["06 ψ ve ölçüm","Bornsche Regel","ψ ve |ψ|²","Schrödinger denklemi durumu, Born kuralı ölçüm olasılıklarını verir.","Potansiyel kristal boyunca tekrarlanırsa hangi enerjilere izin verilir?"],["07 Bantlar","Festkörper","Bant aralığı","Kristaldeki izinli durumlar bantlar oluşturur.","Başa dön. Elektronun durumunu bilmek bir diyottaki akımı anlamaya nasıl yardım eder?"]];
+function draw(){
+let w=width(),a=15,b=w-15,c=w/2,y=82,t=data[j],s=txt(a,18,t[1],'start')+txt(b,18,t[2],'end');
+const wave=(f,amp,mid)=>path(Array.from({length:181},(_,i)=>[a+(b-a)*i/180,mid+Math.sin(i/90*M*f)*amp(i/180)]),A,2);
+if(j===0)s+=line(a,y,b,y,D,1)+seq(9,i=>dot(a+i*(b-a)/8,y,3+i*.65,A,.16+.1*i))+txt(a,122,'t₀','start')+txt(b,122,'t','end');
+if(j===1||j===5){let g=u=>Math.exp(-((u-.5)**2)*25);s+=line(a,112,b,112,D)+seq(120,i=>box(a+(b-a)*i/120,112-g(i/120)*70,(b-a)/120+.25,g(i/120)*70,A,.22))+path(Array.from({length:181},(_,i)=>[a+(b-a)*i/180,112-70*g(i/180)]));if(j===5)s+=wave(11,u=>24*g(u),81);else s+=line(c,38,c,122,B,1.5)}
+if(j===2)s+=wave(4,()=>17,56)+wave(8,()=>17,106);
+if(j===3)s+=box(a,96,b-a,25,C,.11)+seq(8,i=>dot(a+(i+.5)*(b-a)/8,109,4))+path(Array.from({length:101},(_,i)=>[a+(c-a)*i/100,43+48*i/100+Math.sin(i*.32)*7]),B)+seq(7,i=>dot(c+i*(b-c)/8,88-i*8,4,A,.3+.11*i));
+if(j===4){s+=seq(7,i=>line(12+i*7,40,12+i*7,124,A,1.3,.6))+line(65,35,65,56,C,3)+line(65,64,65,96,C,3)+line(65,104,65,125,C,3);for(let v of [60,100])s+=seq(10,i=>{let r=(w-105)*(i+1)/10;return path(Array.from({length:31},(_,k)=>[65+r*Math.cos((k-15)*.024),v+(k-15)*1.48*r/(w-105)]),A,1,.6)});s+=seq(90,i=>box(b-17,35+i,17,1.05,A,Math.cos((i-45)*.15)**2))}
+if(j===6)s+=box(a,38,b-a,22,A,.35)+box(a,98,b-a,22,B,.35)+txt(c,84,'Bandlücke');
+paint(w,138,s);data.forEach((v,i)=>press('n'+i,i===j));html('note','<b>'+t[3]+'</b><br><span class="s">'+t[4]+'</span>')}
+data.forEach((v,i)=>bind('n'+i,()=>{j=i;draw()}));live()
+})();
+</script>
+
+<div class="end"><a href="#durum">Klasik durum →</a></div></section>
+<section id="durum"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 01</span><h2 id="not-4">Bir sistemi tanımak ne demek?</h2>
+<p id="not-5" class=""><strong>Zustand</strong>, modelin verebildiği tüm öngörüleri çıkarmaya yetecek en az bilgidir. Bir topun şu an 5 m konumunda olduğunu bilmek, iki saniye sonra nerede olacağını söylemeye yetmez. Hızı +2 m/s ve net kuvvet sıfırsa 9 m’ye, hızı −2 m/s ise 1 m’ye gelir. Aynı konum, iki farklı başlangıç durumu.</p>
+<p id="not-6" class=""><strong>Teilchen ve Feld.</strong> Klasik noktasal parçacığı konum ve momentumla, Z = (x, p), izleriz. Bir alan için uzayın her noktasına değer atarız. Örneğin Maxwell denklemleri elektrik ve manyetik alanların nasıl değiştiğini açıklar. Bir dalga üst üste binebilir. Bir parçacık ölçümünde ise belirli bir noktada tek bir iz görebiliriz.</p>
+<p id="not-7" class=""><strong>Theoriebegriff.</strong> Bir teori temel kabullerle (<em>Postulate</em>) başlar. Bunlardan sınanabilir öngörüler (<em>überprüfbare Vorhersagen</em>) çıkarırız. Örneğin çift yarıkta biri iki pürüzsüz dağılımın toplamını, diğeri aydınlık ve karanlık saçakları öngören iki modeli ekrandaki desenle ayırt edebiliriz.</p>
+<p id="not-8" class=""><strong>Gültigkeitsbereich.</strong> Newton mekaniği, hız ışık hızından çok küçükken ve kuantum etkileri incelenen ölçekte ihmal edilebiliyorken iyi sonuç verir. Yavaş bir elektron yine de girişim gösterebilir. Hız tek başına yeterli ölçüt değildir.</p>
+<div class="formula" id="not-9">dZ/dt = F[Z(t)]    ·    dx/dt = p/m    ·    dp/dt = Fₙₑₜ</div>
+<p id="not-10" class="">Soldaki F genel değişim kuralıdır. Sağdaki net kuvvet, klasik parçacığın momentumunu değiştirir. İki birinci mertebe denklem birlikte Newton’un ikinci yasasını verir. Başlangıç durumu ve hareket yasası bilindiğinde gelecekteki durumu hesaplayabiliriz.</p>
+<p id="not-11" class=""><strong>Kuantuma geçiş.</strong> Elektron için dersin kullandığı saf durum modeli, her konuma karmaşık bir genlik ψ(x,t) atar. İlk soru şu oluyor. Aynı durumda hazırladığımız elektronları ölçünce sonuçlar nerede toplanır ve ne kadar yayılır?</p>
+<div class="end"><button data-done="1"></button><a href="#belirsizlik">Belirsizlik →</a></div></section>
+<section id="belirsizlik"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 02</span><h2 id="not-12">A1 · Dağılımdan belirsizliğe</h2>
+<h3 id="not-13">Ortalama ile yayılımı ayır</h3>
+<p id="not-14" class=""><strong>Erwartungswert</strong> ölçüm sonuçlarının olasılıklarla ağırlıklandırılmış ortalamasıdır. 2, 4 ve 6 nm eşit olasılıklıysa ortalama 4 nm, karelerin ortalaması 56/3 nm² olur. Varyans 56/3 − 16 = 8/3 nm², standart sapma yaklaşık 1,63 nm’dir.</p>
+<div class="formula" id="not-15">ρ = |ψ|²      ·      ∫ ρ dx = 1      ·      ⟨x⟩ = ∫ x ρ dx</div>
+<div class="formula" id="not-16">(Δx)² = ⟨(x − ⟨x⟩)²⟩ = ⟨x²⟩ − ⟨x⟩²</div>
+<p id="not-17" class=""><strong>Slayt 17’deki ayrıntı.</strong> İlk satırda integralin içindeki x eksik. Yalnızca ρ’yu toplarsan toplam olasılığı, x ile çarpıp toplarsan ortalama konumu bulursun. Varyansın karekökü olan Δx, standart sapmadır (<em>Standardabweichung</em>).</p>
+<p id="not-18" class="">Önce ortalamayı kaydır, sonra genişliği değiştir. Aşağıdaki Gauss dağılımında turuncu çizgiler sabit bir ölçüm aralığını gösteriyor. Her seferinde bu aralığa kaç elektron düşmesini beklediğine bak.</p>
+<div id="fub18" lang="tr" class="flow">
+<style>
+#fub18{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub18 .stack,#fub18.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub18 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub18 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub18 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub18 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub18 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub18 .s{color:var(--muted-foreground,GrayText)}
+#fub18 svg.scene{display:block;width:100%;overflow:hidden}
+#fub18 .scene text{fill:currentColor;font:inherit}
+#fub18 b{font-weight:500}
+</style><svg class="scene text-small" data-f="pic" role="img" aria-label="Gauss biçiminde hazırlanan elektronların konumları. Turuncu çizgiler −1 ve +1 nm sınırlarını gösteriyor." xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Ortalama ⟨x⟩</span><output data-f="uv"></output></span><input type="range" class="form-range" data-f="u" min="-2" max="2" step="0.1" value="0"></label><label class="form-label"><span class="read"><span>Standart sapma Δx</span><output data-f="sv"></output></span><input type="range" class="form-range" data-f="s" min="0.4" max="2" step="0.1" value="1"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub18'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+function draw(){
+let u=get("u"),s=get("s"),w=width(),X=x=>16+(x+6)*(w-32)/12,g=x=>Math.exp(-((x-u)**2)/(2*s*s))/(s*Math.sqrt(2*M)),p=0;
+set("uv",num(u)+" nm");set("sv",num(s)+" nm");
+for(let i=0;i<1000;i++)p+=.002*g(-1+.002*(i+.5))
+let fig=txt(4,17,'ρ · 1/nm','start')+txt(w-4,17,'Konum · nm','end')+line(16,190,w-16,190,D)+seq(5,i=>txt(X(i*2-4),211,i*2-4));
+let pts=[];for(let i=0;i<=480;i++){let x=i/40-6,y=190-152*g(x);pts.push([X(x),y]);if(i<480)fig+=box(X(x),y,(w-32)/480+.12,190-y,A,Math.abs(x)<=1?.5:.09)}
+fig+=path(pts)+line(X(-1),32,X(-1),190,B,2)+line(X(1),32,X(1),190,B,2)+dot(X(u),190-152*g(u),4,C);
+paint(w,222,fig);set('note','−1 ile +1 nm arasında olasılık %'+num(100*p,1)+' · 1000 ölçümde ortalama '+Math.round(1000*p)+' kayıt · Varyans '+num(s*s)+' nm²')
+}live()
+})();
+</script>
+
+<p id="not-19" class="">Gauss dağılımında ortalamanın bir standart sapma çevresinde yaklaşık %68,3, iki standart sapma çevresinde %95,4 olasılık bulunur. Bu yüzdeler dağılımın biçimine bağlıdır. Beklenen değer her zaman en olası sonuç olmak zorunda değildir.</p>
+<h3 id="not-20">A1a · Ort ve Impuls aynı anda ne kadar dar olabilir?</h3>
+<div class="formula" id="not-21">Δx Δpₓ ≥ ℏ/2     ·     ℏ = h/(2π)     ·     Δx Δkₓ ≥ ½</div>
+<p id="not-22" class=""><strong>Unschärferelation.</strong> Aynı durumda konum ve aynı yöndeki momentum dağılımlarını birlikte istediğimiz kadar daraltamayız. Δx küçüldükçe Δp için gereken alt sınır büyür. Eşitlik yalnızca özel durumlarda sağlanır. Δp = ℏΔk olduğundan sağdaki bağıntı da aynı ilişkiyi anlatır.</p>
+<p id="not-23" class=""><strong>Energie–Zeit.</strong> Föyde ΔW Δt ≥ ℏ/2 biçimini görüyorsun. Burada Δt sistemin belirli bir değişim geçirdiği karakteristik süre olarak yorumlanabilir. Kısa ömürlü uyarılmış durumların geniş spektral çizgileri bu fikirle ilişkilidir. Δt’yi doğrudan saat hatası gibi kullanma.</p>
+<p id="not-24" class=""><em>Almanca kısa cevap</em> · Ort und Impuls eines Teilchens können im selben Zustand nicht gleichzeitig beliebig scharf sein. Das Produkt ihrer Standardabweichungen beträgt mindestens ℏ/2.</p>
+<h3 id="not-25">A1b · Futbol topu çizgiyi geçti mi?</h3>
+<p id="not-26" class="">Föyde 0,5 kg kütleli top için verilen 0,001 m/s hassasiyeti hız dağılımının standart sapması gibi kullanıyoruz. Bu, alıştırmanın yaklaşık modelidir. Cihazın ölçüm hassasiyeti ve kuantum durumunun dağılımı ayrı büyüklüklerdir.</p>
+<div class="formula" id="not-27">Δp = m Δv = 5 × 10⁻⁴ kg m/s      ·      Δxₘᵢₙ = ℏ/(2m Δv) ≈ 1,055 × 10⁻³¹ m</div>
+<p id="not-28" class=""><strong>Ne öğrendin?</strong> Bu sayı topun gerçek konum hatasını vermez. Kuantum sınırının gol çizgisi ölçümünü pratikte kısıtlamayacak kadar küçük olduğunu gösterir. Aynı hız belirsizliğinde elektron için alt sınır yaklaşık 5,79 cm olur.</p>
+<div class="end"><button data-done="2"></button><a href="#de-broglie">De Broglie →</a></div></section>
+<section id="de-broglie"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 03</span><h2 id="not-29">Momentum neden bir dalga boyuna karşılık geliyor?</h2>
+<p id="not-30" class=""><strong>Welle–Teilchen-Dualismus.</strong> Elektron tek tek sayılabilir ve bir girişim deseni oluşturabilir. Işık girişim gösterir ve enerjisini fotonlar biçiminde aktarır. De Broglie, parçacığın momentumunu dalganın uzayda ne kadar hızlı salındığına bağlar.</p>
+<div class="formula" id="not-31">p = ℏk = h/λ      ·      k = 2π/λ      ·      λ = h/(mv)  (v ≪ c)</div>
+<p id="not-32" class="">Hızı sabit tutup futbol topundan elektrona geç. Ardından yalnızca hız belirsizliğini değiştir. Hangi sonuç değişiyor?</p>
+<div id="fub32" lang="tr" class="flow">
+<style>
+#fub32{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub32 .stack,#fub32.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub32 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub32 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub32 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub32 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub32 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub32 .s{color:var(--muted-foreground,GrayText)}
+#fub32 svg.scene{display:block;width:100%;overflow:hidden}
+#fub32 .scene text{fill:currentColor;font:inherit}
+#fub32 b{font-weight:500}
+</style><div class="viz-row row"><button type="button" class="btn" data-f="ball">Futbol topu</button><button type="button" class="btn" data-f="el">Elektron</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Logaritmik metre cetvelinde eşik ve dalga boyu" xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Hız v</span><output data-f="vv"></output></span><input type="range" class="form-range" data-f="v" min="1" max="100" step="1" value="20"></label><label class="form-label"><span class="read"><span>Hız belirsizliği Δv</span><output data-f="zv"></output></span><input type="range" class="form-range" data-f="z" min="-5" max="-1" step="0.1" value="-3"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub32'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let el=false;bind('el',()=>{el=true;draw()});bind('ball',()=>{el=false;draw()});
+function draw(){
+let m=el?9.109e-31:.5,v=get('v'),dv=10**get('z'),h=6.62607e-34,l=h/(m*v),dx=h/(4*M*m*dv),w=width(),X=n=>22+(w-44)*(n+38)/40;
+press("el",el);press("ball",!el);set("vv",num(v)+" m/s");set("zv",sci(dv)+" m/s");
+let fig=seq(2,i=>{let y=39+i*61,t=i?dx:l;return txt(5,y-18,(i?"En küçük Δx":"Dalga boyu λ")+" · "+sci(t,3)+" m","start")+line(22,y,w-22,y,D,2)+dot(X(Math.log10(t)),y,6,i?B:A)});
+fig+=[-35,-25,-15,-5,0].map((n,i)=>line(X(n),112,X(n),118,C)+txt(X(n),136,['10⁻³⁵','10⁻²⁵','10⁻¹⁵','10⁻⁵','1 m'][i])).join('');
+paint(w,144,fig);set('note','Kütle '+(el?'9,109 × 10⁻³¹':'0,5')+' kg · Δp = '+sci(m*dv)+' kg m/s · Logaritmik ölçek')
+}live()
+})();
+</script>
+
+<p id="not-33" class=""><strong>Sembol tuzağı.</strong> λ için hızın kendisini, Δx sınırı için hızın dağılımını kullanırsın. 20 m/s hızla giden top için λ ≈ 6,63 × 10⁻³⁵ m, aynı hızdaki elektron için λ ≈ 36,4 μm. Elektronun momentumu küçüldükçe dalga boyu büyür. Işık içinse sıradaki soru, tek bir fotonun ne kadar enerji taşıdığıdır.</p>
+<div class="end"><button data-done="3"></button><a href="#fotoelektrik">Fotoelektrik olay →</a></div></section>
+<section id="fotoelektrik"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 04</span><h2 id="not-34">A2 · Bir foton elektronu koparabilir mi?</h2>
+<h3 id="not-35">A2a ve A2b · Dalga boyundan enerjiye</h3>
+<p id="not-36" class="">Bir dalga boyu boyunca ilerlemek bir periyot sürer. Boşlukta c = λf olduğundan dalga boyu yarıya inince frekans iki katına çıkar. Fotonun taşıdığı enerji de iki katına çıkar.</p>
+<div class="formula" id="not-37">f = c/λ      ·      W<sub>γ</sub> = hf = hc/λ      ·      W<sub>γ</sub> [eV] ≈ 1240 / λ [nm]</div>
+<p id="not-38" class=""><strong>A2a · Sichtbares Licht.</strong> Föyün yaklaşık görünür aralığı 400–800 nm. Mor uçta 7,5 × 10¹⁴ Hz ve 3,10 eV, kırmızı uçta 3,75 × 10¹⁴ Hz ve 1,55 eV bulursun. Daha kısa dalga boyunda morötesi, daha uzun dalga boyunda kızılötesi yer alır.</p>
+<p id="not-39" class=""><strong>Elektronenvolt.</strong> Bir elektron 1 V’luk hızlandırıcı potansiyel farkından geçerken 1 eV kinetik enerji kazanır. 1 eV = 1,602 × 10⁻¹⁹ J. Joule değerini eV’ye çevirmek için bu sayıya böl. Ters yönde çarp. V gerilimi, eV enerjiyi ölçer.</p>
+<p id="not-40" class=""><strong>A2b · Energiequant.</strong> 1000 m’lik radyo dalgasında f ≈ 3 × 10⁸ / 1000 = 300 kHz. Tek fotonun enerjisi yaklaşık 1,99 × 10⁻²⁸ J, yani 1,24 × 10⁻⁹ eV olur. Aşağıda UKW ve Röntgen seçerek aynı iki adımı diğer dalga boylarında izle.</p>
+<div id="fub40" lang="tr" class="flow">
+<style>
+#fub40{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub40 .stack,#fub40.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub40 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub40 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub40 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub40 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub40 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub40 .s{color:var(--muted-foreground,GrayText)}
+#fub40 svg.scene{display:block;width:100%;overflow:hidden}
+#fub40 .scene text{fill:currentColor;font:inherit}
+#fub40 b{font-weight:500}
+</style><div class="viz-row row"><button type="button" class="btn" data-f="a0">Radyo</button><button type="button" class="btn" data-f="a1">UKW</button><button type="button" class="btn" data-f="a2">Mor</button><button type="button" class="btn" data-f="a3">Kırmızı</button><button type="button" class="btn" data-f="a4">Röntgen</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Seçilen dalganın logaritmik spektrumdaki yeri" xmlns="http://www.w3.org/2000/svg"></svg><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub40'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let j=1,vals=[1000,3,400e-9,800e-9,1e-8],labels=['1000 m','3 m','400 nm','800 nm','10 nm'];
+function draw(){let l=vals[j],f=3e8/l,E=6.62607015e-34*f,w=width(),x=n=>20+(3-Math.log10(n))*(w-40)/11;
+let s=txt(4,17,'Uzun dalga','start')+txt(w-4,17,'Kısa dalga','end')+line(20,50,w-20,50,D,2)+seq(12,i=>line(x(10**(3-i)),46,x(10**(3-i)),54,C))+dot(x(l),50,7,A)+txt(w/2,85,'λ = '+labels[j]+'   ·   f ≈ '+sci(f)+' Hz');
+paint(w,95,s);vals.forEach((v,i)=>press('a'+i,i===j));set('note','Tek foton · '+sci(E)+' J ≈ '+(E/1.602e-19<.01?sci(E/1.602176634e-19):num(E/1.602176634e-19))+' eV')
+}vals.forEach((v,i)=>bind('a'+i,()=>{j=i;draw()}));live()
+})();
+</script>
+
+<p id="not-41" class="">3 m için 100 MHz ve 4,14 × 10⁻⁷ eV, 10 nm için yaklaşık 3 × 10¹⁶ Hz ve 124 eV elde edersin. <strong>Ne öğrendin?</strong> Bir radyo vericisinin toplam gücü çok büyük olsa bile tek bir radyo fotonu çok az enerji taşır.</p>
+<h3 id="not-42">A2c ve A2d · Enerji nereye gidiyor?</h3>
+<p id="not-43" class=""><strong>Austrittsarbeit</strong> bir elektronu metal yüzeyinden vakuma çıkarmak için gereken en az enerjidir. Tek fotonlu modelde fotonun enerjisi bu eşiğin altındaysa ışık şiddetini artırmak yetmez. Eşik aşılırsa aynı frekansta daha fazla ışık genellikle daha fazla elektron çıkarır. En hızlı elektronun enerjisini frekans belirler.</p>
+<div class="formula" id="not-44">hf = Wₐ + Kₘₐₓ      ·      Kₘₐₓ = ½ mₑ vₘₐₓ² = e |Uₛₜₒₚ|</div>
+<p id="not-45" class="">İlk eşitlik elektron çıkabildiğinde geçerlidir. Son eşitlikte en hızlı elektronu bile durduracak ters gerilimin büyüklüğünü hesaplıyoruz.</p>
+<p id="not-46" class=""><strong>A2c₁ · Grenzfrequenz.</strong> Potasyum için Wₐ = 2,25 eV. Eşikte kinetik enerji sıfıra iner.</p>
+<div class="formula" id="not-47">f<sub>g</sub> = Wₐ/h ≈ 5,44 × 10¹⁴ Hz      ·      λ<sub>g</sub> = hc/Wₐ ≈ 551 nm</div>
+<p id="not-48" class="">Minimum frekans, maksimum dalga boyuna karşılık gelir. Slayttaki 551,5 nm yuvarlatılmış c ve f değerleriyle bulunur. Potasyumda önce 700 nm, sonra 500 nm dene. Eşik geçilince enerjinin nasıl paylaşıldığını izle.</p>
+<div id="fub48" lang="tr" class="flow">
+<style>
+#fub48{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub48 .stack,#fub48.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub48 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub48 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub48 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub48 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub48 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub48 .s{color:var(--muted-foreground,GrayText)}
+#fub48 svg.scene{display:block;width:100%;overflow:hidden}
+#fub48 .scene text{fill:currentColor;font:inherit}
+#fub48 b{font-weight:500}
+</style><div class="viz-row row"><button type="button" class="btn" data-f="k">Potasyum · 2,25 eV</button><button type="button" class="btn" data-f="mg">Magnezyum · 3,70 eV</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Bir fotonun enerjisi ve metalin çıkış eşiği. Eşik üstünde kalan kısım elektronun en yüksek kinetik enerjisidir." xmlns="http://www.w3.org/2000/svg"></svg><label class="form-label"><span class="read"><span>Dalga boyu</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="50" max="800" step="1" value="100"></label><div class="viz-row row"><button type="button" class="btn" data-f="p50">50 nm</button><button type="button" class="btn" data-f="p100">100 nm</button><button type="button" class="btn" data-f="p302">302 nm</button><button type="button" class="btn" data-f="p500">500 nm</button><button type="button" class="btn" data-f="p700">700 nm</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub48'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let mg=false;bind('k',()=>{mg=false;draw()});bind('mg',()=>{mg=true;q("l").value=302;draw()});
+[50,100,302,500,700].forEach(n=>bind('p'+n,()=>{q('l').value=n;draw()}));
+function draw(){let w=width(),l=get("l"),a=mg?3.7:2.25,E=1239.841984/l,K=E-a,z=(w-20)/Math.max(E,a),v=Math.sqrt(2*Math.max(K,0)*1.602176634e-19/9.109e-31);
+press('k',!mg);press('mg',mg);set('lv',l+' nm');
+let s=txt(10,18,'Foton · '+num(E,3)+' eV','start')+box(10,33,w-20,26,C,.08)+box(10,33,Math.min(E,a)*z,26,A,.8)+box(10+a*z,33,Math.max(0,K)*z,26,B,.86)+line(10+a*z,27,10+a*z,66,C,1.5)+txt(10,89,'Çıkış işi '+num(a)+' eV','start')+txt(w-10,w<305?110:89,'λg ≈ '+num(1239.841984/a,1)+' nm','end');
+paint(w,w<305?120:103,s);html('note',K<0?'Elektron çıkmaz. Fotonun enerjisi '+num(-K,3)+' eV eksik.':'<b>Kinetik enerji · '+num(K,3)+' eV</b><br>En yüksek hız '+sci(v)+' m/s · Ters gerilim '+num(K,K<.1?4:2)+' V')
+}live()
+})();
+</script>
+
+<p id="not-49" class=""><strong>A2c₂ · Schnellste Elektronen.</strong> 100 nm’de foton 12,40 eV getirir. 2,25 eV çıkış işini düşünce 10,15 eV kalır. Kütleyi kg cinsinden kullanıyorsan enerjiyi önce joule’e çevir.</p>
+<div class="formula" id="not-50">vₘₐₓ = √(2 Kₘₐₓ / mₑ) ≈ 1,89 × 10⁶ m/s</div>
+<p id="not-51" class="">50 nm’de foton enerjisi iki katına çıkar. Çıkış işi aynı kalır. 22,55 eV kinetik enerji yaklaşık 2,82 × 10⁶ m/s hız verir. <strong>Hız oranı yaklaşık 1,49’dur.</strong> Önce sabit çıkış işini çıkarır, sonra karekök alırsın.</p>
+<p id="not-52" class=""><strong>A2d · Gegenspannung.</strong> Magnezyuma geç ve λ = 302 nm seç. Fotonun 4,11 eV enerjisinden 3,70 eV çıkış işini çıkar. Maksimum 0,41 eV kalır. Anot katottan yaklaşık 0,41 V daha düşük potansiyelde olursa fotoakım kesilir. <em>Gerade nicht die Anode erreichen</em> ifadesi en hızlı elektronu bile durduracak sınırı soruyor.</p>
+<h3 id="not-53">A2e · Bir filmi pozlamak için kaç foton gerekir?</h3>
+<p id="not-54" class=""><strong>Belichtung.</strong> Film için birim alan başına S = 10⁻⁶ J/m² enerji gerekiyor. 1 mm² = (10⁻³ m)² = 10⁻⁶ m² olduğundan bu bölgenin toplam ihtiyacı 10⁻¹² J. 550 nm’de tek bir foton yaklaşık 3,61 × 10⁻¹⁹ J taşır.</p>
+<div class="formula" id="not-55">N = SA / W<sub>γ</sub> = SAλ / (hc) ≈ 2,77 × 10⁶</div>
+<p id="not-56" class="">Alanı ikiye katla. Ardından alanı sabit tutup dalga boyunu büyüt. İki durumda da gereken foton sayısı artıyor. İlkinde daha fazla toplam enerji gerekiyor, ikincisinde her foton daha az enerji getiriyor. Modelde gereken S değerini sabit tutuyoruz.</p>
+<div id="fub56" lang="tr" class="flow">
+<style>
+#fub56{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub56 .stack,#fub56.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub56 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub56 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub56 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub56 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub56 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub56 .s{color:var(--muted-foreground,GrayText)}
+#fub56 svg.scene{display:block;width:100%;overflow:hidden}
+#fub56 .scene text{fill:currentColor;font:inherit}
+#fub56 b{font-weight:500}
+</style><div class="params"><label class="form-label"><span class="read"><span>Pozlanan alan</span><output data-f="av"></output></span><input type="range" class="form-range" data-f="a" min="0.25" max="4" step="0.25" value="1"></label><label class="form-label"><span class="read"><span>Dalga boyu</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="400" max="800" step="5" value="550"></label></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Gerekli foton sayısını gösteren yaklaşık nokta sayısı. Bir nokta 50 bin fotona karşılık gelir." xmlns="http://www.w3.org/2000/svg"></svg><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub56'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+function draw(){let a=get('a'),l=get('l'),w=width(),E=1.98644586e-16/l,N=a*1e-12/E,cols=Math.floor((w-10)/11),r=Math.ceil(323/cols);
+set("av",num(a)+" mm²");set("lv",l+" nm");
+paint(w,r*11+32,txt(3,18,'Her nokta ≈ 50 bin foton','start')+seq(Math.round(N/5e4),i=>dot((i%cols)*11+7,34+Math.floor(i/cols)*11,3.8,A,.8)));
+set('note',num(N/1e6,3)+' milyon foton · Toplam '+sci(a*1e-12)+' J · Tek foton '+sci(E)+' J')
+}live()
+})();
+</script>
+
+<p id="not-57" class=""><strong>A2’den A3’e.</strong> Tek tek fotonları sayabiliyoruz. Peki ekranda hangi noktalara daha çok foton düşeceğini nasıl hesaplarız? Bunun için iki yarıktan gelen dalgaların fazlarını da hesaba katmalıyız.</p>
+<div class="end"><button data-done="4"></button><a href="#cift-yarik">Çift yarık →</a></div></section>
+<section id="cift-yarik"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 05</span><h2 id="not-58">A3 · Çift yarıkta aydınlık ve karanlık nasıl oluşur?</h2>
+<h3 id="not-59">A3a · Girişim önce genliklerde olur</h3>
+<p id="not-60" class="">Su dalgalarında iki tepe karşılaşınca yükseklikler toplanır. Bir tepe ile aynı büyüklükteki çukur karşılaşınca yüzey o noktada düz kalabilir. Slayt 28’de tek yarık eğrileri ile iki yarık açıkken ölçülen eğri arasındaki farkı bu <em>Überlagerung</em> açıklar.</p>
+<div class="formula" id="not-61">I₁₂ = |a₁ + a₂|² = I₁ + I₂ + 2 √(I₁ I₂) cos(Δφ)</div>
+<p id="not-62" class="">İki genliğin büyüklüğü 2 ise her birinin şiddeti 4 birimdir. Aynı fazda toplam şiddet 16, zıt fazda 0 olabilir. Işıkta parlak ve karanlık çizgiler oluşur. Klasik dalga modeli ışığın girişimini açıklar. Elektronlarda şaşırtıcı olan, tek tek noktasal kayıtların da zamanla böyle bir desen oluşturmasıdır.</p>
+<p id="not-63" class=""><em>Almanca kısa cevap</em> · Auf dem Schirm entstehen abwechselnd helle und dunkle Streifen. Je nach Gangunterschied überlagern sich die kohärenten Wellen konstruktiv oder destruktiv.</p>
+<h3 id="not-64">A3b · İki yolun farkından saçak aralığına</h3>
+<p id="not-65" class="">633 nm’lik lazer yarıklara dik geliyor. Yarık merkezleri arasındaki d = 0,30 mm, perde uzaklığı L = 1,00 m. Şekildeki x, perdede merkezden ölçülen konumdur. Δℓ iki ışının yol farkıdır. Δx ise komşu iki aydınlık çizginin uzaklığıdır.</p>
+<p id="not-66" class=""><strong>Pisagor yolu.</strong> Yarıklar merkezden d/2 yukarıda ve aşağıda. x pozitifken alt yarığın ışığı daha uzun yol alır. Merkezde iki yol eşit olduğundan aydınlık bir saçak görürüz.</p>
+<div class="formula" id="not-67">ℓ′ = √[L² + (x + d/2)²]    ·    ℓ″ = √[L² + (x − d/2)²]</div>
+<p id="not-68" class=""><strong>Geometrik yol.</strong> L ≫ d olduğu için yarıklara yakın ışınları yaklaşık paralel alabiliriz. Böylece Δℓ ≈ d |sin α| olur. Ayrıca |x| ≪ L ise sin α ≈ tan α = x/L. İki yaklaşım birlikte Δℓ ≈ d |x|/L verir.</p>
+<p id="not-69" class=""><strong>Maximum</strong> için yol farkı 0, λ, 2λ, … olur. <strong>Minimum</strong> için λ/2, 3λ/2, … olur. Slayt 34’te yarım dalgalar sayılıyor. Çift sayılar maksimum, tek sayılar minimum verir. Aşağıda n doğrudan parlak saçak mertebesidir.</p>
+<div class="formula" id="not-70">xₙ ≈ n λL/d      ·      n = 0, ±1, ±2, …      ·      Δx ≈ λL/d</div>
+<p id="not-71" class=""><strong>A3b sonucu.</strong> 633 × 10⁻⁹ m ile 1 m’yi çarpıp 0,30 × 10⁻³ m’ye böldüğünde Δx = 2,11 mm bulursun. L iki katına çıkarsa desen genişler, d iki katına çıkarsa sıklaşır. Tek yarığın genişliğinden kaynaklanan şiddet değişimini bu hesapta ihmal ediyoruz.</p>
+<p id="not-72" class="">Önce 633 nm’de aydınlık ve karanlık noktaları incele. Sonra A3c’yi seçip iki ikinci mertebe arasındaki aralıkları say.</p>
+<div id="fub72" lang="tr" class="flow">
+<style>
+#fub72{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub72 .stack,#fub72.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub72 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub72 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub72 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub72 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub72 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub72 .s{color:var(--muted-foreground,GrayText)}
+#fub72 svg.scene{display:block;width:100%;overflow:hidden}
+#fub72 .scene text{fill:currentColor;font:inherit}
+#fub72 b{font-weight:500}
+</style><div class="viz-row row"><button type="button" class="btn" data-f="b">A3b · 633 nm</button><button type="button" class="btn" data-f="c">A3c · 510 nm</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Şematik çift yarık ve perdenin merkezindeki 16 milimetrenin ışık şiddeti. Çizgiler mertebeleri gösteriyor." xmlns="http://www.w3.org/2000/svg"></svg><div class="params"><label class="form-label"><span class="read"><span>Dalga boyu λ</span><output data-f="lv"></output></span><input type="range" class="form-range" data-f="l" min="400" max="750" step="1" value="633"></label><label class="form-label"><span class="read"><span>Yarık aralığı d</span><output data-f="dv"></output></span><input type="range" class="form-range" data-f="d" min="0.2" max="0.6" step="0.01" value="0.3"></label><label class="form-label"><span class="read"><span>Perde uzaklığı L</span><output data-f="zv"></output></span><input type="range" class="form-range" data-f="z" min="0.5" max="2" step="0.05" value="1"></label><label class="form-label"><span class="read"><span>Yol farkı / λ</span><output data-f="nv"></output></span><input type="range" class="form-range" data-f="n" min="0" max="2" step="0.25" value="1"></label></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub72'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+function preset(v){q('l').value=v;q('z').value=1;q('d').value=.3;q('n').value=v===510?2:1;draw()}
+bind('b',()=>preset(633));bind('c',()=>preset(510));
+function draw(){let l=get('l'),d=get('d'),L=get('z'),n=get('n'),dx=l*L/(d*1000),x=dx*n,w=width(),W=w-24,X=u=>12+W*(.5+u/16),y=115;
+set('lv',l+' nm');set('dv',num(d)+' mm');set('zv',num(L)+' m');set('nv',num(n));
+let s=txt(12,16,'Perde · mm','start')+txt(w-12,16,'Δx ≈ '+num(dx)+' mm','end');
+s+=seq(600,i=>box(12+W*i/600,31,W/600+.16,42,A,Math.cos(M*(i/600-.5)*16/dx)**2));
+s+=path(Array.from({length:601},(_,i)=>[12+W*i/600,y-35*Math.cos(M*(i/600-.5)*16/dx)**2]),A,1.5);
+for(let u of [-8,-4,0,4,8])s+=txt(X(u),136,u,u===8?'end':u===-8?'start':'middle');
+let off=dx*W/16;
+for(let i=-2;i<=2;i++){if(Math.abs(i*dx)<=7.7)s+=line(X(i*dx),29,X(i*dx),75,C,1,.4)}
+if(x<=8)s+=line(X(x),25,X(x),117,B,2.4)+dot(X(x),27,4,B);
+if(dx<=3.9){s+=line(X(-2*dx),159,X(2*dx),159,C,1.2)+seq(5,i=>dot(X((i-2)*dx),159,3,C))+txt(w/2,182,'−2  →  +2     ·     '+num(4*dx)+' mm')}
+paint(w,dx<=3.9?193:148,s);let k=Math.cos(n*M)**2;
+set('note','x ≈ '+num(x,3)+' mm · '+(k<.01?'Karanlık':k>.99?'Aydınlık':'Ara şiddet')+' · Tepe şiddetinin %'+Math.round(k*100)+(x>8?' · Seçili nokta görünüm dışında':''))
+}live()
+})();
+</script>
+
+<h3 id="not-73">A3c · Neden 6,8 mm’yi iki kez ikiye bölüyoruz?</h3>
+<p id="not-74" class=""><em>Die beiden Maxima 2. Ordnung</em> ifadesi −2 ve +2 mertebelerini anlatır. İlk bölme 6,8 mm’den merkez ile +2 arasındaki 3,4 mm’yi bulur. İkinci bölme +2’ye kadar iki aralık olduğu için komşu saçak uzaklığını 1,7 mm verir.</p>
+<div class="formula" id="not-75">λ ≈ x₂ d / (2L) = (3,4 × 10⁻³)(0,30 × 10⁻³) / 2 m = 510 nm</div>
+<p id="not-76" class=""><strong>Kontrol.</strong> İlk lazerde komşu saçaklar 2,11 mm aralıklıydı. Yeni lazerde yalnızca 1,7 mm. Aynı düzenekte daha kısa bir dalga boyu bulman gerekiyor. 510 nm bu beklentiyle uyumlu.</p>
+<div class="end"><button data-done="5"></button><a href="#schrodinger">Schrödinger ve Born →</a></div></section>
+<section id="schrodinger"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 06</span><h2 id="not-77">Schrödinger ve Born · Durumdan ölçüme</h2>
+<p id="not-78" class="">İlk bölümdeki Z(t) şimdi ψ(x,t) ile temsil ediliyor. Çift yarıkta genlikleri topladık. Bu genliklerin nereden geldiğini ve ölçümle nasıl ilişkilendirildiğini açıklamak için iki ayrı kurala ihtiyacımız var.</p>
+<h3 id="not-79">1. Postulat · Durum zamanla nasıl değişir?</h3>
+<p id="not-80" class="">Bu derste tek boyutlu, spin etkileri ihmal edilen bir parçacığın saf durumunu ele alıyoruz. Başlangıç dalga fonksiyonu, potansiyel enerji ve uygun sınır koşulları verildiğinde zamana bağlı Schrödinger denklemi ψ’nin nasıl değiştiğini belirler.</p>
+<div class="formula" id="not-81">iℏ ∂ψ/∂t = −[ℏ²/(2m)] ∂²ψ/∂x² + V(x,t)ψ = Ĥψ</div>
+<p id="not-82" class=""><strong>Hamiltonoperator.</strong> Sağ tarafta toplam enerji operatörü ψ’ye etki eder. Kinetik terim klasik p²/(2m) ifadesinden, momentum operatörü −iℏ ∂/∂x kullanılarak elde edilir. Sol tarafta zamana göre birinci türev var. Önceki genel gelişim kuralında F artık ψ’ye −iĤ/ℏ uygulamak demek.</p>
+<h3 id="not-83">2. Postulat · Ölçümler nerede toplanır?</h3>
+<p id="not-84" class=""><strong>Bornsche Regel.</strong> Normalize edilmiş bir dalga fonksiyonunun mutlak değerinin karesi konum olasılığı yoğunluğudur. Belirli bir aralıkta ölçüm olasılığı eğrinin altındaki alandır. Tek bir elektronu ölçtüğünde bir konum kaydedersin. Dağılımı, aynı hazırlığı çok kez tekrarlayarak sınarsın.</p>
+<div class="formula" id="not-85">ρ = ψ*ψ      ·      P(a ≤ x ≤ b) = ∫ₐᵇ ρ(x,t) dx</div>
+<p id="not-86" class=""><strong>Fazı neden saklıyoruz?</strong> Tek başına ψ = A exp(iφ) için mutlak değer karesi |A|² olur. Ortak bir faz bunu değiştirmez. İki yol varsa aralarındaki bağıl faz, genlikler toplanırken sonucu değiştirir. Bu yüzden tek yarık yoğunluklarını bilmek iki yarığın desenini hesaplamaya yetmez.</p>
+<p id="not-87" class="">Aynı ekrana önce 50, sonra binlerce elektron gönder. Ardından hangi yarıktan geçildiği tam ayırt edilebilir olduğunda deseni karşılaştır. Noktalar, ideal iki yol modelinden rastgele örnekleniyor.</p>
+<div id="fub87" lang="tr" class="flow">
+<style>
+#fub87{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub87 .stack,#fub87.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub87 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub87 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub87 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub87 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub87 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub87 .s{color:var(--muted-foreground,GrayText)}
+#fub87 svg.scene{display:block;width:100%;overflow:hidden}
+#fub87 .scene text{fill:currentColor;font:inherit}
+#fub87 b{font-weight:500}
+</style><div class="viz-row row"><button type="button" class="btn" data-f="no">Yollar ayırt edilemiyor</button><button type="button" class="btn" data-f="yes">Yollar ayırt ediliyor</button></div><svg class="scene text-small" data-f="pic" role="img" aria-label="Elektronların tek tek oluşturduğu benzetim izleri. Yollar ayrılmadığında girişim saçakları belirir." xmlns="http://www.w3.org/2000/svg"></svg><div class="viz-row row"><button type="button" class="btn" data-f="few">50 elektron</button><button type="button" class="btn" data-f="many">5.000 elektron</button><button type="button" class="btn" data-f="more">500 daha gönder</button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub87'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let which=false,points=[];
+function fill(n,reset=true){if(reset)points=[];for(let i=0;i<n;i++){let x,r;do{x=Math.random()*2-1;r=Math.exp(-2.2*x*x)*(which?1:Math.cos(M*x*4.5)**2)}while(Math.random()>r);points.push([x,Math.random()])}draw()}
+function draw(){let w=width(),s=box(0,0,w,162,C,.045);s+=seq(points.length,i=>dot(3+(w-6)*(1+points[i][0])/2,4+points[i][1]*154,points.length<100?2.3:1.15,A,.72));
+s+=txt(w/2,184,'Perde merkezi')+line(w/2,156,w/2,166,C);
+paint(w,193,s);press("yes",which);press("no",!which);
+set("note",num(points.length,0)+' kayıt · '+(which?'Yollar ayırt edilebiliyor. Girişim kaybolur.':'İki yolun genlikleri girişim yapar.'))}
+bind("no",()=>{which=false;fill(points.length)});bind("yes",()=>{which=true;fill(points.length)});bind("few",()=>fill(50));bind("many",()=>fill(5000));bind("more",()=>fill(500,false));fill(50);live()
+})();
+</script>
+
+<p id="not-88" class=""><strong>Baştaki sorunun cevabı.</strong> Yollar ayırt edilemiyorsa ψ₁ ve ψ₂ birlikte girişim yapar. Olasılık yoğunluğu |ψ₁ + ψ₂|² olur. Yolları tam ayırt edebilen bir düzenekte girişim terimi kaybolur ve iki yolun olasılık katkıları toplanır. Ölçümün kaydına birinin bakması gerekmez. Tek tek izler yerel kalır. Çok sayıda izin dağılımı dalga özelliğini gösterir.</p>
+<p id="not-89" class=""><strong>Neyi kesin biliyoruz?</strong> Kapalı bir sistemde ölçümler arasında ψ’nin gelişimi belirlenmiştir. Bu bilgi, tek ölçümün hangi noktada biteceğini genellikle belirlemez. A1’deki Δx tam da bu olası sonuçların yayılımıdır.</p>
+<div class="end"><button data-done="6"></button><a href="#kati-hal">Katı hal ve diyot →</a></div></section>
+<section id="kati-hal"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 07</span><h2 id="not-90">Katı hal elektroniğine dönüş</h2>
+<p id="not-91" class=""><strong>Schrödinger denklemi ne işime yarayacak?</strong> Kristalde atomlar elektron için yaklaşık periyodik bir potansiyel oluşturur. Bu potansiyelde Schrödinger denkleminin izin verdiği enerji bölgelerine <em>Energiebänder</em> denir. Bant aralığında (<em>Bandlücke</em>) ideal kristalin izinli elektron durumları yoktur.</p>
+<p id="not-92" class=""><strong>Bir elektron yeterli enerji alırsa ne olur?</strong> Yarı iletkende elektron değerlik bandından (<em>Valenzband</em>) iletim bandına (<em>Leitungsband</em>) geçebilir ve arkasında bir boşluk (<em>Loch</em>) bırakır. Her ikisi de akıma katkıda bulunabilir. A2’deki çıkış işi, elektronu yüzeyden vakuma çıkarmanın bedeliydi. Bant aralığı ise kristalin içindeki iki bant arasındaki enerji farkıdır.</p>
+<p id="not-93" class=""><strong>pn-Diode.</strong> n tarafında elektronlar, p tarafında boşluklar çoğunluktadır. Birleşme bölgesindeki difüzyon ve geride kalan yüklü katkı atomları iç elektrik alan oluşturur. İleri kutuplama bariyeri azaltır, ters kutuplama büyütür. İlk dersteki diyot sorusuna giden yol, kuantum durumlarından izinli enerjilere ve oradan yük taşıyıcılarına uzanır.</p>
+<div class="end"><button data-done="7"></button><a href="#test">Kendini dene →</a></div></section>
+<section id="test"><span class="cap">FÖY 01 &nbsp; / &nbsp; BÖLÜM 08</span><h2 id="not-94">Kendini dene</h2>
+<p id="not-95" class="">Her soruda önce hangi fiziksel büyüklüğün sorulduğunu belirle. Bir seçim yapınca gerekçeyi ve tekrar bakabileceğin bölüm numarasını göreceksin. Tur sonunda yanlış yaptığın soruları yeniden çözebilirsin.</p>
+<div id="fub95" lang="tr" class="flow">
+<style>
+#fub95{--u:var(--font-size-base,1rem);--a:var(--viz-series-1,light-dark(teal,aquamarine));--b:var(--orange,light-dark(darkorange,orange));--line:var(--border,GrayText);font-family:system-ui,sans-serif;color:var(--foreground,CanvasText);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#fub95 .stack,#fub95.flow{display:grid;min-width:0;gap:calc(var(--u)*.72);grid-template-columns:minmax(0,1fr)}
+#fub95 .row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*.45)}
+#fub95 .params{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:var(--u)}
+#fub95 label{display:grid;min-width:0;gap:calc(var(--u)*.25)}
+#fub95 .read{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.45em}
+#fub95 .ans{display:grid;gap:calc(var(--u)*.48)}
+#fub95 .s{color:var(--muted-foreground,GrayText)}
+#fub95 svg.scene{display:block;width:100%;overflow:hidden}
+#fub95 .scene text{fill:currentColor;font:inherit}
+#fub95 b{font-weight:500}
+</style><div class="read"><span data-f="idx"></span><span data-f="count"></span></div><div class="progress" role="progressbar" aria-label="Yanıtlanan sorular" aria-valuemin="0" aria-valuemax="100" data-f="pr"><div class="progress-bar" data-f="bar"></div></div><b data-f="question"></b><div class="ans" data-f="choices"><button type="button" class="btn" data-f="a0"></button><button type="button" class="btn" data-f="a1"></button><button type="button" class="btn" data-f="a2"></button></div><div data-f="note" aria-live="polite" class="tabular-nums"></div><div class="viz-row row"><button type="button" class="btn" data-f="next">Sonraki soru</button><button type="button" class="btn" data-f="all">Baştan çöz</button></div></div>
+<script>
+(()=>{
+const root=document.getElementById('fub95'),q=s=>root.querySelector('[data-f="'+s+'"]'),get=s=>Number(q(s).value),set=(s,v)=>q(s).textContent=v,html=(s,v)=>q(s).innerHTML=v,
+num=(x,n=2)=>Number(x).toLocaleString('tr-TR',{maximumFractionDigits:n}),sci=(x,n=2)=>{if(x===0)return '0';let [a,b]=x.toExponential(n).split('e');return num(a,n)+' × 10'+String(Number(b)).split('').map(v=>v==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+v]).join('')},
+A='var(--a)',B='var(--b)',C='currentColor',D='var(--line)',M=Math.PI,
+line=(x,y,j,k,c=C,w=1,o=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+j+'" y2="'+k+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'"/>',
+dot=(x,y,r,c=A,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>',
+box=(x,y,w,h,c=A,o=1)=>'<rect x="'+x+'" y="'+y+'" width="'+Math.max(0,w)+'" height="'+h+'" fill="'+c+'" opacity="'+o+'"/>',
+txt=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+t+'</text>',
+path=(pts,c=A,w=2)=>'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round"/>',
+seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
+width=()=>Math.max(240,Math.floor(root.clientWidth || root.getBoundingClientRect().width)-2*(typeof getComputedStyle==="function"?parseFloat(getComputedStyle(root).paddingLeft)||0:0)||600),
+paint=(w,h,s)=>{let g=q('pic');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('height',h);g.innerHTML=s},
+press=(s,v)=>q(s).setAttribute('aria-pressed',String(v)),
+bind=(s,fn)=>q(s).addEventListener('click',fn),
+live=()=>{root.addEventListener('input',draw);let prev=width();if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(width()!==prev){prev=width();draw()}}).observe(root);draw()};
+
+let items=[["01","Bir topun x₀ değeri biliniyor. Kütle ve kuvvet yasası verildiğine göre ne eksik?",["Sadece kinetik enerji","İlk momentum","İlk ivme"],1,"Momentum yönü de içerir. Aynı enerjiyle iki zıt yönde hareket edilebilir."],["02 · A1","2, 4, 6 nm eşit olasılıklı. Δx kaç nm?",["1,63","4","2,67"],0,"Ortalama 4, varyans 8/3 nm². Standart sapma için karekök al."],["02 · A1a","Δx yarıya inince Δp için ne söylenebilir?",["Kesinlikle iki katına çıkar","Alt sınırı ikiye katlanır","Yarıya iner"],1,"Δp ≥ ℏ/(2Δx). Eşitsizlik gerçek dağılımı tek başına vermez."],["03 · A1b","Hız belirsizliği değişmeden topun hızı iki katına çıkarsa?",["λ ve Δx alt sınırı yarıya iner","λ değişmez","λ yarıya iner, Δx alt sınırı değişmez"],2,"De Broglie bağıntısında v, belirsizlikte Δv kullanılır."],["04 · A2a–b","800 nm yerine 400 nm seçersen bir fotonun enerjisi ne olur?",["İki katına çıkar","Dört katına çıkar","Yarıya iner"],0,"W = hc/λ. Yaklaşık 1,55 eV yerine 3,10 eV."],["04 · A2c₁","Potasyumda 700 nm ışığın şiddetini iki katına çıkardın. Tek fotonlu olayda ne beklersin?",["Elektronlar iki kat hızlı çıkar","Yine elektron çıkmaz","Hız aynı, akım iki katına çıkar"],1,"1,77 eV, 2,25 eV eşiğinin altında kalır."],["04 · A2c₂","Potasyumda 100 nm’den 50 nm’ye geçince maksimum hız oranı yaklaşık kaç?",["2","1,41","1,49"],2,"Önce çıkış işini çıkar. Hız oranı √(22,55/10,15) olur."],["04 · A2d","Magnezyumda 302 nm ışık için durdurma koşulu hangisi?",["Anot 0,41 V daha düşük","Anot 0,41 V daha yüksek","Anot 3,70 V daha düşük"],0,"4,11 − 3,70 = 0,41 eV. Anotun negatif olması elektronu yavaşlatır."],["04 · A2e","Aynı pozlama ve dalga boyunda 2 mm² film için kaç foton gerekir?",["1,38 milyon","5,54 milyon","11,08 milyon"],1,"Birim alan başına enerji sabitken alan iki katına çıkarsa toplam foton sayısı da iki katına çıkar."],["05 · A3a","Aynı fazda beslenen iki eşit yarıkta yol farkı 3λ/2 ise ne görürsün?",["İkinci maksimum","Merkez maksimumu","Karanlık saçak"],2,"Tek sayıda yarım dalga, zıt faz ve yıkıcı girişim demektir."],["05 · A3b","Yarıklar arası d ikiye katlanırsa 2,11 mm aralık ne olur?",["1,055 mm","4,22 mm","2,11 mm"],0,"Δx ≈ λL/d. d paydada yer alır."],["05 · A3c","−2 ile +2 arası 6,8 mm. Bir saçak aralığı kaç mm?",["3,4","1,7","6,8"],1,"−2, −1, 0, +1, +2 arasında dört aralık var."],["06 · Born","Bir aralıkta konum ölçme olasılığını nasıl bulursun?",["ψ’yi aralıkta integre ederim","Ortadaki |ψ|² değerini alırım","|ψ|²’yi aralıkta integre ederim"],2,"Yoğunluk birim uzunluk başınadır. Olasılık için alanı hesapla."],["06 · Schrödinger","Başlangıç durumu ve Hamilton operatörü biliniyor. Kapalı sistemde ne hesaplanır?",["Gelecekteki ψ","Her elektronun tam yörüngesi","Tek ölçümün kesin sonucu"],0,"Durumun gelişimini Schrödinger, sonuçların olasılıklarını Born kuralı belirler."],["07 · Festkörper","Yarı iletkende elektron değerlik bandından iletim bandına geçti. Ne oluşur?",["Vakuma çıkmış elektron","İletim elektronu ve boşluk","İki boşluk"],1,"Kristal içindeki bant geçişi fotoelektrik yüzey emisyonundan farklıdır."]],pool=items,j=0,bad=[],done=false;
+function draw(){let r=pool[j];
+set("idx",r?(j+1)+' / '+pool.length+'  ·  '+r[0]:'Tur bitti');
+set("count",(j-bad.length)+' doğru');set("question",r?r[1]:bad.length?bad.length+' soruyu tekrar çalışabilirsin.':'Tüm soruları doğru yanıtladın.');
+let pc=100*j/pool.length;q("bar").setAttribute("style","width:"+pc+"%");q('pr').setAttribute('aria-valuenow',pc);
+q("choices").hidden=!r;for(let i=0;i<3;i++){let b=q("a"+i);b.hidden=!r;b.disabled=false;set("a"+i,r?r[2][i]:'')}
+set("note",r?"":Array.from(new Set(bad.map(t=>t[0]))).join("  ·  "));q("next").hidden=!!r||!bad.length;set('next',r?(j===pool.length-1?'Sonucu gör':'Sonraki soru'):'Yanlışları tekrar çöz');done=false}
+for(let i=0;i<3;i++)bind('a'+i,()=>{let r=pool[j];if(done||!r)return;done=true;let right=i===r[3];if(!right)bad.push(r);for(let n=0;n<3;n++){q("a"+n).disabled=true;if(n===r[3])set('a'+n,'✓ '+r[2][n]);else if(n===i)set('a'+n,'× '+r[2][n])}
+set('count',(j+1-bad.length)+' doğru');set("note",(right?'Doğru. ':'Tekrar bak. ')+r[4]);q("next").hidden=false});
+bind("next",()=>{if(j>=pool.length){if(!bad.length)return;pool=bad;bad=[];j=0}else if(done)j++;draw()});bind('all',()=>{pool=items;bad=[];j=0;draw()});draw()
+})();
+</script>
+
+<p id="not-96" class=""><strong>Son kontrol</strong> · Δx sembolü A1’de standart sapma, A3’te iki saçak arasındaki mesafe. h ile ℏ arasında 2π çarpanı var. Bir fotonun enerjisiyle toplam ışık enerjisini, eV ile V’yi, yoğunlukla olasılığı ayır.</p>
+<p id="not-97" class="tiny"><em>Sabitler</em> · c ≈ 3,00 × 10⁸ m/s · h ≈ 6,626 × 10⁻³⁴ J s · ℏ ≈ 1,055 × 10⁻³⁴ J s · e ≈ 1,602 × 10⁻¹⁹ C · mₑ ≈ 9,109 × 10⁻³¹ kg.</p>
+<p id="not-98" class="tiny"><em>Kapsam</em> · FUB 1. Übung, Grundlagen der Quantenmechanik. Bu bağımsız çalışma notları, derste ele alınan konulara ve A1–A3 alıştırmalarına dayanır. Etkileşimli örnekler aynı fiziksel bağıntılarla hesaplanır. Son basamaklar slaytlardaki yuvarlamalardan farklı olabilir.</p>
+<div class="end"><button data-done="8"></button><a href="#basla">Başa dön →</a></div></section>
+</main></div>
+<script>
+/* Yeni bir föy için kendi klasörüne index.html ekle, bu listeye başlığını ve göreli yolunu yaz. */
+const sheets=[["Föy 1","./index.html"]];
+const el=id=>document.getElementById(id),nav=el('nav'),menu=el('menu'),search=el('find'),results=el('results'),pick=el('switch');
+for(let [name,url] of sheets)pick.add(new Option(name,url));pick.onchange=()=>location.href=pick.value;
+function toggle(open){nav.classList.toggle("open",open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>{toggle(!nav.classList.contains("open"));results.hidden=true};nav.onclick=()=>toggle(false);
+const links=[...nav.querySelectorAll('a')],secs=[...document.querySelectorAll('main section')];
+function highlight(){let pos=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=146)pos=i});links.forEach((l,i)=>l.classList.toggle('active',i===pos))}
+window.addEventListener("scroll",highlight,{passive:true});highlight();
+const marks=[...document.querySelectorAll('button[data-done]')];let saved=new Set;
+try{saved=new Set(JSON.parse(localStorage.getItem('fub-foy1-v1')||'[]'))}catch{}
+function update(){let n=0;marks.forEach((b,i)=>{let ok=saved.has(i);if(ok)n++;b.setAttribute("aria-pressed",ok);b.textContent=ok?"✓ Çalıştım":"Çalıştım olarak işaretle";links[i+1].classList.toggle("done",ok)});el("counter").textContent=n+" / "+marks.length+" bölüm çalışıldı";el('progress').style.width=n/marks.length*100+'%'}
+marks.forEach((b,i)=>b.onclick=()=>{saved.has(i)?saved.delete(i):saved.add(i);update();try{localStorage.setItem('fub-foy1-v1',JSON.stringify([...saved]))}catch{}});update();
+const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/ß/g,"ss");
+const fields=[...document.querySelectorAll('main p, main h2, main h3, .formula')];
+function look(){toggle(false);let key=norm(search.value.trim());results.replaceChildren();results.hidden=!key;if(!key)return;
+let hits=fields.filter(t=>norm(t.textContent).includes(key)).slice(0,12);
+for(let f of hits){let a=document.createElement("a");a.href='#'+f.id;let s=f.textContent,start=Math.max(0,norm(s).indexOf(key)-27);a.textContent=(start?"…":"")+s.slice(start,start+115)+(s.length>start+115?"…":"");a.onclick=()=>{results.hidden=true;search.value=''};results.append(a)}
+if(!hits.length)results.textContent='Eşleşme yok. Örneğin “eşik” veya “Impuls” dene.'}
+search.oninput=look;search.onfocus=look;document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;toggle(false);search.blur()}});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))results.hidden=true;if(!nav.contains(e.target)&&!menu.contains(e.target))toggle(false)});
+</script></body></html>
